@@ -1,0 +1,71 @@
+
+<!-- Defines the document as HTML5 -->
+<!DOCTYPE html>
+
+<!-- Starts the HTML document and sets the language to English -->
+<html lang="en">
+
+<!-- Contains information about the website -->
+<head>
+
+    <!-- Allows the website to display special characters -->
+    <meta charset="UTF-8">
+
+    <!-- Makes the website adapt to different screen sizes -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Sets the title displayed in the browser tab -->
+    <title>FocusFlow</title>
+
+</head>
+
+<!-- Contains all visible content on the website -->
+<body>
+
+    <!-- Main heading with the name of the website -->
+    <h1>FocusFlow</h1>
+
+    <!-- Short description of the website -->
+    <p>Stay focused, one session at a time.</p>
+
+    <!-- Container that groups all timer elements together -->
+    <div class="timer">
+
+        <!-- Heading for the timer section -->
+        <h2>Time to focus</h2>
+
+        <!-- Buttons for selecting focus or break mode -->
+        <!-- Selects the 25-minute focus timer -->
+        <button onclick="changeMode('focus')">Focus</button>
+
+        <!-- Selects the 5-minute break timer -->
+        <button onclick="changeMode('break')">Short Break</button>
+
+        <!-- Displays the remaining time (25 minutes by default) -->
+        <!-- The ID allows JavaScript to update the time later -->
+        <h1 id="timer-display">25:00</h1>
+
+        <!-- Starts the countdown (functionality added later) -->
+        <button id="start-btn">Start</button>
+
+        <!-- Pauses the countdown (functionality added later) -->
+        <button id="pause-btn">Pause</button>
+
+        <!-- Resets the timer (functionality added later) -->
+        <button id="reset-btn">Reset</button>
+
+    </div>
+
+</body>
+
+<!-- Ends the HTML document -->
+</html>
+
+    </div>
+
+    <!-- Connects the JavaScript file to the website -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
