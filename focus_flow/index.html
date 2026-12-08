@@ -1,71 +1,116 @@
-
-<!-- Defines the document as HTML5 -->
 <!DOCTYPE html>
-
-<!-- Starts the HTML document and sets the language to English -->
 <html lang="en">
 
-<!-- Contains information about the website -->
+<!-- Document information -->
+
 <head>
-
-    <!-- Allows the website to display special characters -->
     <meta charset="UTF-8">
-
-    <!-- Makes the website adapt to different screen sizes -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Sets the title displayed in the browser tab -->
     <title>FocusFlow</title>
-
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
-<!-- Contains all visible content on the website -->
 <body>
 
-    <!-- Main heading with the name of the website -->
-    <h1>FocusFlow</h1>
+    <!-- Website header -->
+    <header class="header">
+        <div class="logo">
+            <i data-lucide="book-open"></i>
+            <span>FocusFlow</span>
+        </div>
+        <div class="header-right">
+            <span class="header-text">Your study space</span>
+            <button id="theme-toggle" aria-label="Switch color theme">
+                <i data-lucide="moon"></i>
+            </button>
+        </div>
+    </header>
 
-    <!-- Short description of the website -->
-    <p>Stay focused, one session at a time.</p>
+    <!-- Introduction -->
+    <section class="intro">
+        <h1>Make time for focus.</h1>
+        <p>Stay focused, one session at a time.</p>
+    </section>
+    <div class="main-container">
 
-    <!-- Container that groups all timer elements together -->
-    <div class="timer">
+        <!-- Pomodoro timer -->
+        <div class="timer">
+            <button id="focus-btn" class="active" onclick="changeMode('focus')">Focus</button>
+            <button id="break-btn" onclick="changeMode('break')">Short Break</button>
+            <div class="timer-circle">
+                <svg viewBox="0 0 260 260">
+                    <circle class="circle-background" cx="130" cy="130" r="120" />
+                    <circle id="progress-circle" cx="130" cy="130" r="120" />
+                </svg>
+                <h1 id="timer-display">25:00</h1>
+                <p id="timer-label">TIME TO FOCUS</p>
+            </div>
+            <button id="start-btn">
+                <i data-lucide="play"></i>
+                Start
+            </button>
+            <button id="pause-btn">
+                <i data-lucide="pause"></i>
+                Pause
+            </button>
+            <button id="reset-btn">
+                <i data-lucide="rotate-ccw"></i>
+                Reset
+            </button>
 
-        <!-- Heading for the timer section -->
-        <h2>Time to focus</h2>
+            <!-- Timer settings -->
+            <details class="timer-settings">
+                <summary>
+                    <span class="settings-title">
+                        <i data-lucide="settings"></i>
+                        Timer Settings
+                    </span>
+                </summary>
+                <div class="settings-fields">
+                    <div class="setting-field">
+                        <label for="focus-input">Focus (min)</label>
+                        <input type="number" id="focus-input" value="25" min="1">
+                    </div>
+                    <div class="setting-field">
+                        <label for="break-input">Break (min)</label>
+                        <input type="number" id="break-input" value="5" min="1">
+                    </div>
+                </div>
+                <button id="apply-btn">Apply settings</button>
+            </details>
+        </div>
 
-        <!-- Buttons for selecting focus or break mode -->
-        <!-- Selects the 25-minute focus timer -->
-        <button onclick="changeMode('focus')">Focus</button>
+        <!-- To-do list -->
+        <div class="todo-container">
+            <h2>My tasks</h2>
+            <p>Plan your study session.</p>
+            <div class="task-input">
+                <input type="text" id="task-input" placeholder="Add a new task...">
+                <button id="add-task-btn">+</button>
+            </div>
+            <ul id="task-list"></ul>
 
-        <!-- Selects the 5-minute break timer -->
-        <button onclick="changeMode('break')">Short Break</button>
-
-        <!-- Displays the remaining time (25 minutes by default) -->
-        <!-- The ID allows JavaScript to update the time later -->
-        <h1 id="timer-display">25:00</h1>
-
-        <!-- Starts the countdown (functionality added later) -->
-        <button id="start-btn">Start</button>
-
-        <!-- Pauses the countdown (functionality added later) -->
-        <button id="pause-btn">Pause</button>
-
-        <!-- Resets the timer (functionality added later) -->
-        <button id="reset-btn">Reset</button>
-
+            <!-- Task progress -->
+            <div class="progress-container">
+                <h3>Your progress</h3>
+                <div class="task-progress">
+                    <div id="task-progress-bar"></div>
+                </div>
+                <p id="task-counter">0 of 0 tasks completed</p>
+            </div>
+        </div>
     </div>
 
-</body>
-
-<!-- Ends the HTML document -->
-</html>
-
-    </div>
-
-    <!-- Connects the JavaScript file to the website -->
+    <!-- Website footer -->
+    <footer class="footer">
+        <div class="footer-message">
+            <i data-lucide="heart"></i>
+            <span>Small steps. Steady progress.</span>
+        </div>
+        <p>FocusFlow · Study &amp; Productivity Timer</p>
+    </footer>
     <script src="script.js"></script>
 
 </body>
-
 </html>
