@@ -4,6 +4,9 @@
 ###### Serine Iren Eriksen
 ###### Erasmus Fall 26
 
+## Live website
+[Open FocusFlow](https://serineeriksen.github.io/FocusFlow/focus_flow/)
+
 ## Introduction 
 The purpose of FocusFlow is to help students stay focused, organize their study time and improve productivity. The application is based on the Pomodoro technique, which divides study time into focus sessions and short breaks.
 
